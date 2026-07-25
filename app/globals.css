@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #20211f;
+  --soft: #efeee9;
+  --accent: #e85d3f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: #f7f6f2;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.timer-page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  transition: background 300ms ease;
+}
+
+.timer-page.done {
+  background: #fff0ec;
+}
+
+.timer-card {
+  width: min(100%, 560px);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 24px;
+  color: #72736e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+}
+
+.done .eyebrow {
+  color: var(--accent);
+}
+
+.time {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: clamp(72px, 19vw, 136px);
+  font-weight: 600;
+  letter-spacing: -0.09em;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.colon {
+  padding-right: 0.09em;
+  color: var(--accent);
+  animation: breathe 2s ease-in-out infinite;
+}
+
+.adjustments,
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.adjustments {
+  margin-top: 40px;
+}
+
+.adjustments button,
+.reset {
+  border: 1px solid #dbdad4;
+  border-radius: 999px;
+  background: transparent;
+  color: #555651;
+  cursor: pointer;
+}
+
+.adjustments button {
+  min-width: 92px;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+.adjustments button:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.actions {
+  margin-top: 28px;
+}
+
+.actions button {
+  min-height: 54px;
+  padding: 0 28px;
+  font-weight: 700;
+}
+
+.primary {
+  min-width: 160px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgb(32 33 31 / 16%);
+}
+
+.primary:hover {
+  transform: translateY(-1px);
+}
+
+.primary:active {
+  transform: translateY(1px);
+}
+
+.reset {
+  min-width: 110px;
+}
+
+.hint {
+  margin: 24px 0 0;
+  color: #92938e;
+  font-size: 13px;
+}
+
+button:focus-visible {
+  outline: 3px solid rgb(232 93 63 / 35%);
+  outline-offset: 3px;
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 460px) {
+  .timer-page {
+    padding: 18px;
+  }
+
+  .adjustments {
+    margin-top: 34px;
+  }
+
+  .actions button {
+    padding-inline: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta name="description" content="集中したい時間を、シンプルに計るタイマー。" />
+    <title>シンプルタイマー</title>
+    <style>
+      :root{--ink:#20211f;--accent:#e85d3f}*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,sans-serif;background:#f7f6f2;color:var(--ink)}button{font:inherit}.page{min-height:100svh;display:grid;place-items:center;padding:24px;transition:.3s}.page.done{background:#fff0ec}.card{width:min(100%,560px);text-align:center}.eyebrow{margin:0 0 24px;color:#72736e;font-size:12px;font-weight:700;letter-spacing:.28em}.done .eyebrow{color:var(--accent)}.time{display:flex;justify-content:center;align-items:baseline;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(72px,19vw,136px);font-weight:600;letter-spacing:-.09em;line-height:.95;font-variant-numeric:tabular-nums}.colon{padding-right:.09em;color:var(--accent);animation:breathe 2s ease-in-out infinite}.adjust,.actions{display:flex;justify-content:center;gap:10px}.adjust{margin-top:40px}.adjust button,.reset{border:1px solid #dbdad4;border-radius:999px;background:transparent;color:#555651;cursor:pointer}.adjust button{min-width:92px;padding:10px 16px;font-size:14px}.adjust button:disabled{cursor:not-allowed;opacity:.35}.actions{margin-top:28px}.actions button{min-height:54px;padding:0 28px;font-weight:700}.primary{min-width:160px;border:0;border-radius:999px;background:var(--ink);color:#fff;cursor:pointer;box-shadow:0 10px 28px #20211f29}.primary:hover{transform:translateY(-1px)}.primary:active{transform:translateY(1px)}.reset{min-width:110px}.hint{margin:24px 0 0;color:#92938e;font-size:13px}button:focus-visible{outline:3px solid #e85d3f59;outline-offset:3px}@keyframes breathe{50%{opacity:.45}}@media(max-width:460px){.page{padding:18px}.adjust{margin-top:34px}.actions button{padding-inline:20px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    </style>
+  </head>
+  <body>
+    <main class="page" id="page">
+      <section class="card" aria-label="タイマー">
+        <p class="eyebrow" id="eyebrow">TIMER</p>
+        <div class="time" role="timer" aria-live="polite" id="time"><span id="minutes">05</span><span class="colon">:</span><span id="seconds">00</span></div>
+        <div class="adjust" aria-label="時間設定">
+          <button id="minus" aria-label="1分減らす">− 1分</button>
+          <button id="plus" aria-label="1分増やす">＋ 1分</button>
+        </div>
+        <div class="actions">
+          <button class="primary" id="start">スタート</button>
+          <button class="reset" id="reset">リセット</button>
+        </div>
+        <p class="hint" id="hint">時間を選んで、スタート</p>
+      </section>
+    </main>
+    <script>
+      const INITIAL=300;let remaining=INITIAL,running=false,end=0,timer;
+      const $=id=>document.getElementById(id), page=$("page"),eyebrow=$("eyebrow"),minutes=$("minutes"),seconds=$("seconds"),start=$("start"),hint=$("hint"),minus=$("minus"),plus=$("plus");
+      function render(){minutes.textContent=String(Math.floor(remaining/60)).padStart(2,"0");seconds.textContent=String(remaining%60).padStart(2,"0");$("time").setAttribute("aria-label",`残り${Math.floor(remaining/60)}分${remaining%60}秒`);minus.disabled=running||remaining<=60;plus.disabled=running||remaining>=5940}
+      function finish(){running=false;clearInterval(timer);page.classList.add("done");eyebrow.textContent="TIME'S UP";start.textContent="もう一度";hint.textContent="おつかれさまでした";try{const C=window.AudioContext||window.webkitAudioContext,c=new C,o=c.createOscillator(),g=c.createGain();o.frequency.value=660;g.gain.setValueAtTime(.18,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.7);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.7)}catch(e){}}
+      start.onclick=()=>{if(running){running=false;clearInterval(timer);start.textContent="スタート";hint.textContent="一時停止中";render();return}if(remaining===0)remaining=INITIAL;page.classList.remove("done");eyebrow.textContent="TIMER";running=true;end=Date.now()+remaining*1000;start.textContent="一時停止";hint.textContent="集中する時間です";timer=setInterval(()=>{remaining=Math.max(0,Math.ceil((end-Date.now())/1000));render();if(!remaining)finish()},200);render()};
+      $("reset").onclick=()=>{clearInterval(timer);running=false;remaining=INITIAL;page.classList.remove("done");eyebrow.textContent="TIMER";start.textContent="スタート";hint.textContent="時間を選んで、スタート";render()};
+      minus.onclick=()=>{remaining=Math.max(60,remaining-60);render()};plus.onclick=()=>{remaining=Math.min(5940,remaining+60);render()};render();
+    </script>
+  </body>
+</html>
